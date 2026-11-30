@@ -1,44 +1,171 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blox Fruits Checklist</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#101a28">
+    <title>Blox Fruits | Completion Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Blox Fruits Checklist</h1>
-        <div id="progress">
-            <span id="progress-percentage">0%</span>
-            <span id="progress-completed">0 / 0 Requirements Completed</span>
-            <span id="progress-remaining">0 Remaining</span>
+
+    <div id="wheel-background" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <img src="assets/Logo.png"
+                 alt="Blox Fruits"
+                 class="logo"
+                 onerror="this.style.display='none'">
+
+            <div class="eyebrow">THE ULTIMATE ADVENTURE TRACKER</div>
+            <h1>BLOX FRUITS <span>CHECKLIST</span></h1>
+            <p>Track your journey to 100% completion.</p>
         </div>
     </header>
-    <nav>
-        <ul>
-            <li><a href="#" data-category="all">All</a></li>
-            <li><a href="#" data-category="fighting_styles">Fighting Styles</a></li>
-            <li><a href="#" data-category="swords">Swords</a></li>
-            <li><a href="#" data-category="guns">Guns</a></li>
-            <li><a href="#" data-category="races">Races</a></li>
-            <li><a href="#" data-category="accessories">Accessories</a></li>
-        </ul>
-    </nav>
-    <main>
-        <input type="text" id="search" placeholder="Search items...">
-        <div id="filter">
-            <!-- Filters will be added dynamically -->
-        </div>
-        <div id="items">
-            <!-- Items will be added dynamically -->
-        </div>
+
+    <main class="container">
+
+        <!-- GLOBAL PROGRESS -->
+        <section class="dashboard">
+            <div class="dashboard-top">
+                <div>
+                    <div class="section-eyebrow">YOUR JOURNEY</div>
+                    <h2>Overall Progress</h2>
+                </div>
+                <div class="percentage" id="progress-percentage">0%</div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+
+            <div class="progress-info">
+                <span id="progress-completed">0 / 0 Completed</span>
+                <span id="progress-remaining">0 Remaining</span>
+            </div>
+
+            <div class="category-progress" id="category-progress"></div>
+        </section>
+
+        <!-- CONTROLS -->
+        <section class="controls">
+            <div class="search-wrapper">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search fighting styles, swords, guns..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="status-filter">STATUS</label>
+                    <select id="status-filter">
+                        <option value="all">All Items</option>
+                        <option value="incomplete">Not Completed</option>
+                        <option value="obtained">Obtained</option>
+                        <option value="complete">Fully Completed</option>
+                        <option value="mastered">Mastered</option>
+                        <option value="v1">Race V1</option>
+                        <option value="v2">Race V2</option>
+                        <option value="v3">Race V3</option>
+                        <option value="v4">Race V4</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sea-filter">SEA</label>
+                    <select id="sea-filter">
+                        <option value="all">All Seas</option>
+                        <option value="First Sea">First Sea</option>
+                        <option value="Second Sea">Second Sea</option>
+                        <option value="Third Sea">Third Sea</option>
+                        <option value="Multiple">Multiple Seas</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort-filter">SORT BY</label>
+                    <select id="sort-filter">
+                        <option value="default">Default</option>
+                        <option value="az">Name: A–Z</option>
+                        <option value="za">Name: Z–A</option>
+                        <option value="incomplete">Incomplete First</option>
+                        <option value="completed">Completed First</option>
+                        <option value="rarity">Rarity</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY NAVIGATION -->
+        <nav class="category-nav" aria-label="Checklist categories">
+            <button class="category-tab active" data-category="all">
+                All <span id="count-all">0</span>
+            </button>
+            <button class="category-tab" data-category="fighting_styles">
+                Fighting Styles <span id="count-fighting_styles">0</span>
+            </button>
+            <button class="category-tab" data-category="swords">
+                Swords <span id="count-swords">0</span>
+            </button>
+            <button class="category-tab" data-category="guns">
+                Guns <span id="count-guns">0</span>
+            </button>
+            <button class="category-tab" data-category="races">
+                Races <span id="count-races">0</span>
+            </button>
+            <button class="category-tab" data-category="accessories">
+                Accessories <span id="count-accessories">0</span>
+            </button>
+        </nav>
+
+        <!-- RESULTS -->
+        <section class="results-header">
+            <div>
+                <div class="section-eyebrow">COLLECTION</div>
+                <h2 id="results-title">All Items</h2>
+            </div>
+            <span id="results-count">0 items</span>
+        </section>
+
+        <section id="items" class="items-grid"></section>
+
+        <!-- DATA MANAGEMENT -->
+        <section class="data-management">
+            <div>
+                <div class="section-eyebrow">YOUR COLLECTION DATA</div>
+                <h2>Progress Management</h2>
+                <p>Your progress is automatically saved on this device.</p>
+            </div>
+
+            <div class="management-buttons">
+                <button id="export-progress" class="secondary-button">
+                    Export Progress
+                </button>
+                <button id="import-progress" class="secondary-button">
+                    Import Progress
+                </button>
+                <button id="reset-progress" class="danger-button">
+                    Reset Progress
+                </button>
+            </div>
+        </section>
+
     </main>
+
     <footer>
-        <button id="reset-progress">Reset All Progress</button>
-        <button id="export-progress">Export Progress</button>
-        <button id="import-progress">Import Progress</button>
+        <p>BLOX FRUITS COMPLETION TRACKER</p>
+        <span>Fan-made companion project. Not affiliated with Roblox or Gamer Robot Inc.</span>
     </footer>
-    <script src="script.js"></script>
+
+    <button id="back-to-top" aria-label="Back to top">↑</button>
+
 </body>
 </html>
