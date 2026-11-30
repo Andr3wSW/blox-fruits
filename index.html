@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruits Checklist</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Blox Fruits Checklist</h1>
+        <div id="progress">
+            <span id="progress-percentage">0%</span>
+            <span id="progress-completed">0 / 0 Requirements Completed</span>
+            <span id="progress-remaining">0 Remaining</span>
+        </div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#" data-category="all">All</a></li>
+            <li><a href="#" data-category="fighting_styles">Fighting Styles</a></li>
+            <li><a href="#" data-category="swords">Swords</a></li>
+            <li><a href="#" data-category="guns">Guns</a></li>
+            <li><a href="#" data-category="races">Races</a></li>
+            <li><a href="#" data-category="accessories">Accessories</a></li>
+        </ul>
+    </nav>
+    <main>
+        <input type="text" id="search" placeholder="Search items...">
+        <div id="filter">
+            <!-- Filters will be added dynamically -->
+        </div>
+        <div id="items">
+            <!-- Items will be added dynamically -->
+        </div>
+    </main>
+    <footer>
+        <button id="reset-progress">Reset All Progress</button>
+        <button id="export-progress">Export Progress</button>
+        <button id="import-progress">Import Progress</button>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
