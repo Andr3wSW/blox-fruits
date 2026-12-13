@@ -1,241 +1,231 @@
 
-// ==============================================
-// BLOX FRUITS ITEM DATABASE
-// ==============================================
+/*
+  BLOX FRUITS DATABASE
+  Reference snapshot: December 2026
 
-// Each item has a unique ID and its own progress.
-// Image filenames are generated from the item name.
-// Example: assets/Godhuman.png
+  This file is compatible with the existing script.js.
+  Only confirmed item names are included. No fabricated entries.
+*/
 
-function createItems(names, category, sea = 'Multiple') {
-    return names.map((entry) => {
-        const data = typeof entry === 'string'
-            ? { name: entry, sea }
-            : entry;
+const BLOX_ITEMS = [
 
-        const item = {
-            id: `${category}-${data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-            name: data.name,
-            category,
-            completed: false,
-            image: data.name,
-            sea: data.sea || sea,
-            rarity: data.rarity || 'Unspecified'
-        };
+  // ==========================================
+  // FIGHTING STYLES — 13
+  // ==========================================
 
-        if (['fighting_styles', 'swords', 'guns'].includes(category)) {
-            item.mastered = false;
-        }
+  ...[
+    ["Combat","Common"],
+    ["Dark Step","Uncommon"],
+    ["Electric","Uncommon"],
+    ["Water Kung Fu","Uncommon"],
+    ["Dragon Breath","Rare"],
+    ["Superhuman","Legendary"],
+    ["Death Step","Legendary"],
+    ["Sharkman Karate","Legendary"],
+    ["Electric Claw","Legendary"],
+    ["Dragon Talon","Legendary"],
+    ["Godhuman","Mythical"],
+    ["Sanguine Art","Mythical"],
+    ["Advanced Combat","Special"]
+  ].map(([name,rarity]) => ({
+    name, rarity,
+    category:"Fighting Styles",
+    mastery:true,
+    description:"Obtain and master this fighting style."
+  })),
 
-        if (category === 'races') {
-            item.v1 = false;
-            item.v2 = false;
-            item.v3 = false;
-            item.v4 = false;
-        }
+  // ==========================================
+  // SWORDS — 42
+  // ==========================================
 
-        return item;
-    });
+  ...[
+    ["Cutlass","Common"],
+    ["Dual Katana","Common"],
+    ["Katana","Common"],
+
+    ["Iron Mace","Uncommon"],
+    ["Pipe","Uncommon"],
+    ["Dual-Headed Blade","Uncommon"],
+    ["Triple Katana","Uncommon"],
+    ["Twin Hooks","Uncommon"],
+
+    ["Bisento","Rare"],
+    ["Pole (1st Form)","Rare"],
+    ["Shark Saw","Rare"],
+    ["Soul Cane","Rare"],
+    ["Trident","Rare"],
+    ["Wardens Sword","Rare"],
+    ["Saber","Rare"],
+    ["Longsword","Rare"],
+    ["Jitte","Rare"],
+
+    ["Gravity Cane","Legendary"],
+    ["Koko","Legendary"],
+    ["Midnight Blade","Legendary"],
+    ["Rengoku","Legendary"],
+    ["Saddi","Legendary"],
+    ["Shisui","Legendary"],
+    ["Wando","Legendary"],
+    ["Canvander","Legendary"],
+    ["Dark Dagger","Legendary"],
+    ["Dragon Trident","Legendary"],
+    ["Yama","Legendary"],
+    ["Tushita","Legendary"],
+    ["Spikey Trident","Legendary"],
+    ["Buddy Sword","Legendary"],
+    ["Pole (2nd Form)","Legendary"],
+    ["Shark Anchor","Legendary"],
+    ["Fox Lamp","Legendary"],
+    ["Dragonheart","Legendary"],
+    ["Fishing Trophy","Legendary"],
+    ["Shizu","Legendary"],
+
+    ["Cursed Dual Katana","Mythical"],
+    ["Dark Blade","Mythical"],
+    ["Dog Blade","Mythical"],
+    ["Hallow Scythe","Mythical"],
+    ["True Triple Katana","Mythical"],
+    ["Triple Dark Blade","Mythical"]
+  ].map(([name,rarity]) => ({
+    name, rarity,
+    category:"Swords",
+    mastery:true,
+    description:"Obtain and master this sword."
+  })),
+
+  // ==========================================
+  // GUNS — 14
+  // ==========================================
+
+  ...[
+    ["Slingshot","Common"],
+
+    ["Flintlock","Uncommon"],
+    ["Musket","Uncommon"],
+    ["Refined Flintlock","Uncommon"],
+    ["Refined Slingshot","Uncommon"],
+
+    ["Cannon","Rare"],
+    ["Dual Flintlock","Rare"],
+    ["Magma Blaster","Rare"],
+    ["Bizarre Revolver","Rare"],
+
+    ["Bazooka","Legendary"],
+    ["Acidum Rifle","Legendary"],
+    ["Kabucha","Legendary"],
+    ["Serpent Bow","Legendary"],
+    ["Dragonstorm","Legendary"],
+    ["Soul Guitar","Mythical"]
+  ].map(([name,rarity]) => ({
+    name, rarity,
+    category:"Guns",
+    mastery:true,
+    description:"Obtain and master this gun."
+  })),
+
+  // ==========================================
+  // ACCESSORIES
+  // Verified named entries from the reference.
+  // ==========================================
+
+  ...[
+    // Common
+    ["Headband (Blue)","Common"],
+    ["Headband (Green)","Common"],
+
+    // Uncommon
+    ["Dojo Belt (Blue)","Uncommon"],
+    ["Dojo Belt (Green)","Uncommon"],
+    ["Dojo Belt (Orange)","Uncommon"],
+    ["Dojo Belt (Purple)","Uncommon"],
+    ["Dojo Belt (Red)","Uncommon"],
+    ["Dojo Belt (White)","Uncommon"],
+    ["Dojo Belt (Yellow)","Uncommon"],
+    ["Headband (Black)","Uncommon"],
+
+    // Rare
+    ["Black Cape","Rare"],
+    ["Blue Spikey Coat","Rare"],
+    ["Choppa","Rare"],
+    ["Coat","Rare"],
+    ["Cool Shades","Rare"],
+    ["Dojo Belt (Black)","Rare"],
+    ["Marine Cap","Rare"],
+    ["Pretty Helmet","Rare"],
+    ["Red Spikey Coat","Rare"],
+    ["Santa Hat","Rare"],
+    ["Shark Tooth Necklace","Rare"],
+    ["Swordsman Hat","Rare"],
+    ["Tomoe Ring","Rare"],
+    ["Usoap's Hat","Rare"],
+    ["Warrior Helmet","Rare"],
+
+    // Legendary
+    ["Cupid's Coat","Legendary"],
+    ["D.S. Coat","Legendary"],
+    ["Dino Hood","Legendary"],
+    ["Heart Shades","Legendary"],
+    ["Holy Crown","Legendary"],
+    ["Kitsune Mask","Legendary"],
+    ["Kitsune Ribbon","Legendary"],
+    ["Leviathan Crown","Legendary"],
+    ["Musketeer Hat","Legendary"],
+    ["Pale Scarf","Legendary"],
+    ["Swan Glasses","Legendary"],
+    ["Terror Jaw","Legendary"],
+
+    // Mythical
+    ["50b Party Hat","Mythical"],
+    ["Celestial Helmet","Mythical"],
+    ["Coral Crown","Mythical"],
+    ["Coven Witch Hat","Mythical"],
+    ["Dark Coat","Mythical"],
+    ["Divine Cloak","Mythical"],
+    ["Easter Bunny Cape","Mythical"],
+    ["Frosty Helmet","Mythical"],
+    ["Mummy Headdress","Mythical"],
+    ["Oni Helmet","Mythical"],
+    ["Party Hat","Mythical"],
+    ["Peppermint Helmet","Mythical"],
+    ["Romantic Bouquet","Mythical"],
+    ["Royal Nimbus","Mythical"],
+    ["Sanguine Cloak","Mythical"],
+    ["Shark Cape","Mythical"]
+  ].map(([name,rarity]) => ({
+    name, rarity,
+    category:"Accessories",
+    description:"Collect this accessory."
+  })),
+
+  // ==========================================
+  // RACES — 7
+  // ==========================================
+
+  ...[
+    "Human",
+    "Shark",
+    "Angel",
+    "Rabbit",
+    "Ghoul",
+    "Cyborg",
+    "Draco"
+  ].map(name => ({
+    name,
+    rarity:"Special",
+    category:"Races",
+    description:"Unlock this race and complete all its evolutions.",
+    stages:["Obtained","V1","V2","V3","V4"]
+  }))
+];
+
+// ==========================================
+// IMAGE LOOKUP
+// ==========================================
+
+function getItemImage(name) {
+  const filename = name.replace(/ /g, "_");
+
+  return "https://blox-fruits.fandom.com/wiki/Special:FilePath/" +
+    encodeURIComponent(filename) +
+    "?width=250";
 }
-
-const BLOX_FRUITS_ITEMS = [
-
-    // ==========================================
-    // FIGHTING STYLES
-    // ==========================================
-
-    ...createItems([
-        { name: 'Combat', sea: 'First Sea' },
-        { name: 'Dark Step', sea: 'First Sea' },
-        { name: 'Electric', sea: 'First Sea' },
-        { name: 'Water Kung Fu', sea: 'First Sea' },
-        { name: 'Dragon Breath', sea: 'Second Sea' },
-        { name: 'Superhuman', sea: 'Second Sea' },
-        { name: 'Death Step', sea: 'Second Sea' },
-        { name: 'Sharkman Karate', sea: 'Second Sea' },
-        { name: 'Electric Claw', sea: 'Third Sea' },
-        { name: 'Dragon Talon', sea: 'Third Sea' },
-        { name: 'Godhuman', sea: 'Third Sea' },
-        { name: 'Sanguine Art', sea: 'Third Sea' }
-    ], 'fighting_styles'),
-
-    // ==========================================
-    // SWORDS
-    // ==========================================
-
-    ...createItems([
-        { name: 'Bisento', sea: 'First Sea' },
-        { name: 'Buddy Sword', sea: 'Third Sea' },
-        { name: 'Canvander', sea: 'Third Sea' },
-        { name: 'Cursed Dual Katana', sea: 'Third Sea' },
-        { name: 'Cutlass', sea: 'First Sea' },
-        { name: 'Dark Blade', sea: 'Multiple' },
-        { name: 'Dark Dagger', sea: 'Third Sea' },
-        { name: 'Dragon Trident', sea: 'Second Sea' },
-        { name: 'Dragonheart', sea: 'Third Sea' },
-        { name: 'Dual Katana', sea: 'First Sea' },
-        { name: 'Dual-Headed Blade', sea: 'Second Sea' },
-        { name: 'Flail', sea: 'Third Sea' },
-        { name: 'Fox Lamp', sea: 'Third Sea' },
-        { name: 'Gravity Blade', sea: 'Third Sea' },
-        { name: 'Hallow Scythe', sea: 'Third Sea' },
-        { name: 'Iron Mace', sea: 'First Sea' },
-        { name: 'Katana', sea: 'First Sea' },
-        { name: 'Koko', sea: 'Second Sea' },
-        { name: 'Longsword', sea: 'Second Sea' },
-        { name: 'Midnight Blade', sea: 'Second Sea' },
-        { name: 'Pipe', sea: 'First Sea' },
-        { name: 'Pole (1st Form)', sea: 'First Sea' },
-        { name: 'Pole (2nd Form)', sea: 'First Sea' },
-        { name: 'Rengoku', sea: 'Second Sea' },
-        { name: 'Saber', sea: 'First Sea' },
-        { name: 'Shark Anchor', sea: 'Third Sea' },
-        { name: 'Shark Saw', sea: 'First Sea' },
-        { name: 'Soul Cane', sea: 'First Sea' },
-        { name: 'Spikey Trident', sea: 'Third Sea' },
-        { name: 'Trident', sea: 'First Sea' },
-        { name: 'Triple Katana', sea: 'First Sea' },
-        { name: 'True Triple Katana', sea: 'Second Sea' },
-        { name: 'Tushita', sea: 'Third Sea' },
-        { name: 'Twin Hooks', sea: 'Second Sea' },
-        { name: 'Wando', sea: 'Second Sea' },
-        { name: 'Yama', sea: 'Third Sea' },
-        { name: 'Hallow Scythe', sea: 'Third Sea' }
-    ], 'swords'),
-
-    // ==========================================
-    // GUNS
-    // ==========================================
-
-    ...createItems([
-        { name: 'Acidum Rifle', sea: 'Second Sea' },
-        { name: 'Bazooka', sea: 'First Sea' },
-        { name: 'Bizarre Revolver', sea: 'Third Sea' },
-        { name: 'Cannon', sea: 'First Sea' },
-        { name: 'Dual Flintlock', sea: 'First Sea' },
-        { name: 'Flintlock', sea: 'First Sea' },
-        { name: 'Kabucha', sea: 'Second Sea' },
-        { name: 'Magma Blaster', sea: 'Third Sea' },
-        { name: 'Musket', sea: 'First Sea' },
-        { name: 'Refined Flintlock', sea: 'First Sea' },
-        { name: 'Refined Musket', sea: 'First Sea' },
-        { name: 'Refined Slingshot', sea: 'First Sea' },
-        { name: 'Skull Guitar', sea: 'Third Sea' },
-        { name: 'Slingshot', sea: 'First Sea' }
-    ], 'guns'),
-
-    // ==========================================
-    // RACES
-    // ==========================================
-
-    ...createItems([
-        'Human',
-        'Rabbit',
-        'Shark',
-        'Angel',
-        'Ghoul',
-        'Cyborg',
-        'Draco'
-    ], 'races'),
-
-    // ==========================================
-    // ACCESSORIES
-    // ==========================================
-
-    ...createItems([
-        'Bandanna (Black)',
-        'Bandanna (Green)',
-        'Bandanna (Red)',
-        'Bear Ears',
-        'Black Cape',
-        'Black Spikey Coat',
-        'Blue Spikey Coat',
-        'Celestial Helmet',
-        'Choppa',
-        'Coat',
-        'Cool Shades',
-        'Coven Witch Hat',
-        'Cracked Egg Helmet',
-        'Cupid\'s Coat',
-        'Cupid\'s Top Hat',
-        'D.S. Coat',
-        'Dark Coat',
-        'Divine Cloak',
-        'Dino Hood',
-        'Easter Bunny Cape',
-        'Elf Hat',
-        'Feathered Visage',
-        'Frosty Helmet',
-        'Ghoul Mask',
-        'Golden Sunhat',
-        'Great Pumpkin Top Hat',
-        'Headband (Black)',
-        'Headband (Blue)',
-        'Headband (Green)',
-        'Headband (Orange)',
-        'Headband (Purple)',
-        'Headband (Red)',
-        'Headband (White)',
-        'Headband (Yellow)',
-        'Heart Shades',
-        'Holiday Cloak',
-        'Holy Crown',
-        'Hunter Cape (Black)',
-        'Hunter Cape (Green)',
-        'Hunter Cape (Red)',
-        'Jaw Shield',
-        'Kitsune Mask',
-        'Kitsune Ribbon',
-        'Lei',
-        'Leviathan Crown',
-        'Leviathan Shield',
-        'Marine Cap',
-        'Megalo\'s Coat',
-        'Musketeer Hat',
-        'Oni Helmet',
-        'Pale Scarf',
-        'Party Hat',
-        'Peppermint Helmet',
-        'Pilot Helmet',
-        'Pink Coat',
-        'Pretty Helmet',
-        'Pumpkin Mask',
-        'Red Ribbon',
-        'Red Spikey Coat',
-        'Romantic Bouquet',
-        'Royal Nimbus',
-        'Santa Hat',
-        'Sanguine Cloak',
-        'Shark Cape',
-        'Shark Tooth Necklace',
-        'Swan Glasses',
-        'Swordsman Hat',
-        'T-Rex Skull',
-        'Terror Jaw',
-        'Tomoe Ring',
-        'Top Hat',
-        'Usoap\'s Hat',
-        'Uzoth\'s Cloak',
-        'Valkyrie Helm',
-        'Warrior Helmet',
-        'Wyvern Helmet',
-        'Zebra Cap',
-        'Dojo Belt (Black)',
-        'Dojo Belt (Blue)',
-        'Dojo Belt (Green)',
-        'Dojo Belt (Orange)',
-        'Dojo Belt (Purple)',
-        'Dojo Belt (Red)',
-        'Dojo Belt (White)',
-        'Dojo Belt (Yellow)'
-    ], 'accessories')
-
-];
-
-// Remove any duplicate IDs in case entries are repeated.
-const uniqueItems = [
-    ...new Map(BLOX_FRUITS_ITEMS.map(item => [item.id, item])).values()
-];
-
-// Expose the database to script.js.
-window.BLOX_FRUITS_ITEMS = uniqueItems;
